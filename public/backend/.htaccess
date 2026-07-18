@@ -1,0 +1,24 @@
+# Backend API
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /backend/
+
+    # Prevent directory listing
+    Options -Indexes
+
+    # Optional: redirect /backend to a simple info (remove if not needed)
+    # RewriteRule ^$ index.php [L]
+</IfModule>
+
+# Security: do not serve config or schema
+<FilesMatch "^(config\.php|schema\.sql|\.env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# PHP settings (if allowed)
+<IfModule mod_php.c>
+    php_value display_errors Off
+    php_value log_errors On
+</IfModule>

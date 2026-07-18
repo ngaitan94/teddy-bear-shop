@@ -1,0 +1,119 @@
+---
+import Button from '@/components/Button.astro';
+---
+
+<div class="video-hero">
+    <div class="bg">
+        <video src="/assets/videos/hero_bg.mp4" autoplay muted loop></video>
+    </div>
+
+    <div class="content main-wrapper">
+        <h1><span class="topline">Tu fin</span> <span class="headline">justifica</span> <span class="subline">los medios</span></h1>
+        <p>Desarrollo web, email marketing y CRM para marcas que quieren resultados, no promesas</p>
+
+        <Button href="/">
+            Ver más
+        </Button>
+    </div>
+</div>
+
+<style>
+    .video-hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+
+        position: relative;
+        z-index: var(--base-layer);
+    }
+
+    .video-hero .bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: var(--bg-layer);
+    }
+
+    .video-hero .bg video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .video-hero .content {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        height: 100%;
+        padding-bottom: 50px;
+    }
+
+    .video-hero .content h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        color: var(--color-light);
+        text-align: center;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+    }
+
+    .video-hero .content h1 span {
+        display: block;
+    }
+
+    .video-hero .content h1 .topline {
+        font-family: 'MATROSKA';
+        font-size: 4rem;
+        text-shadow: 0 0 10px var(--color-dark);
+    }
+
+    .video-hero .content h1 .headline {
+        font-family: 'MATROSKA';
+        font-size: 6.5rem;
+        background-color: var(--color-primary);
+        padding-top: 1rem;
+
+        transform: rotate(-2deg) translateY(-.5rem);
+    }
+
+    .video-hero .content h1 .subline {
+        font-family: 'MATROSKA';
+        font-size: 3rem;
+        text-shadow: 0 0 10px var(--color-dark);
+    }
+
+    .video-hero .content p {
+        width: 40ch;
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: var(--color-dark);
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+
+    @media only screen and (max-width: 768px) {
+        .video-hero .content h1 .topline {
+            font-size: 1.7rem;
+        }
+
+        .video-hero .content h1 .headline {
+            font-size: 2.8rem;
+            padding-top: .5rem;
+            margin-top: .3rem;
+        }
+
+        .video-hero .content h1 .subline {
+            font-size: 1.7rem;
+        }
+
+        .video-hero .content p {
+            font-size: 1rem;
+        }
+    }
+
+</style>

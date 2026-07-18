@@ -1,0 +1,32 @@
+---
+interface Props {
+    src: string;
+    alt?: string;
+    href?: string;
+}
+
+const { src, alt = 'Logitipo', href = '/' } = Astro.props;
+---
+
+<a href={href} class="brand">
+    <img src={src} alt={alt}>
+</a>
+
+<style>
+    .brand {
+        display: flex;
+        align-items: center;
+        max-width: 200px;
+        z-index: 999999;
+        
+    }
+
+    .brand img {
+        width: 100%;
+        height: auto;
+        max-height: 15px;
+        object-fit: contain;
+        object-position: left center;
+        vertical-align: middle;
+    }
+</style>

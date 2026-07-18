@@ -1,0 +1,46 @@
+---
+interface Props {
+    href?: string;
+    clase?: string;
+    variant?: 'primary' | 'secondary';
+}
+
+const { href = '#', clase = '', variant = 'primary' }: Props = Astro.props;
+---
+
+<a href={href} class={`btn ${variant} ${clase}`}>
+    <slot />
+</a>
+
+<style>
+    .btn {
+        display: inline-block;
+        padding: .7rem 1rem;
+        background-color: var(--color-primary);
+        color: var(--color-light);
+        min-width: 150px;
+        text-align: center;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: .8rem;
+        transform: rotate(0);
+        transition: var(--transition);
+    }
+
+    .btn:hover {
+        transform: rotate(-2deg);
+        background-color: var(--color-primary-dark);
+        color: var(--color-light);
+    }
+
+    .btn.secondary {
+        background-color: var(--color-secondary);
+        color: var(--color-light);
+    }
+
+    .btn.secondary:hover {
+        background-color: var(--color-secondary-dark);
+        color: var(--color-light);
+    }
+</style>

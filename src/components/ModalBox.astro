@@ -1,0 +1,114 @@
+---
+
+---
+
+<div class="modal">
+    <div class="modal-box">
+        <img src="https://placehold.co/600x400" alt="Inadaptado">
+        <button>Aceptar</button>
+    </div>
+</div>
+
+<style>
+    .modal {
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        transition: var(--transition);
+        z-index: var(--modal-layer);
+    }
+
+    .modal.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-box {
+        width: 100%;
+        max-width: 400px;
+        background-color: var(--color-background);
+        padding: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: var(--modal-box-layer);
+    }
+
+    .modal-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .modal-box h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+    
+    .modal-box p {
+        font-size: 1rem;
+        font-weight: 400;
+    }
+    
+    
+    .modal-box button {
+        background-color: var(--color-primary);
+        color: var(--color-background);
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    @media only screen and (max-width: 768px) {
+        .modal-box {
+            width: 90%;
+        }
+    }
+</style>
+
+<script>
+    const modal = document.querySelector('.modal') as HTMLElement;
+    const modalCloseButton = document.querySelector('.modal-box button') as HTMLButtonElement;
+    const modalAcceptedKey = 'modal_accepted';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Solo mostrar si no se ha aceptado previamente
+        const alreadyAccepted = localStorage.getItem(modalAcceptedKey);
+        if (!alreadyAccepted) {
+            setTimeout(() => {
+                modal.classList.add('open');
+            }, 5000);
+        }
+    });
+
+    modalCloseButton.addEventListener('click', () => {
+        // Guardar en localStorage que el usuario aceptó
+        localStorage.setItem(modalAcceptedKey, 'true');
+        modal.classList.remove('open');
+    });
+
+    // Cerrar el modal si se hace click fuera de él
+    modal.addEventListener('click', function (event) {
+        // Si el clic es directamente sobre el fondo oscuro (no dentro del .modal-box)
+        if (event.target === modal) {
+            modal.classList.remove('open');
+        }
+    });
+</script>

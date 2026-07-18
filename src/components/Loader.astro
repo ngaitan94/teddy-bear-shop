@@ -1,0 +1,88 @@
+---
+
+---
+
+<div class="loader">
+  <div class="spinner">
+    <svg
+      fill="currentColor"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      ><rect x="1" y="4" width="6" height="14" opacity="1"
+        ><animate
+          id="spinner_rQ7m"
+          begin="0;spinner_2dMV.end-0.25s"
+          attributeName="opacity"
+          dur="0.75s"
+          values="1;.2"
+          fill="freeze"></animate></rect
+      ><rect x="9" y="4" width="6" height="14" opacity=".4"
+        ><animate
+          begin="spinner_rQ7m.begin+0.15s"
+          attributeName="opacity"
+          dur="0.75s"
+          values="1;.2"
+          fill="freeze"></animate></rect
+      ><rect x="17" y="4" width="6" height="14" opacity=".3"
+        ><animate
+          id="spinner_2dMV"
+          begin="spinner_rQ7m.begin+0.3s"
+          attributeName="opacity"
+          dur="0.75s"
+          values="1;.2"
+          fill="freeze"></animate></rect
+      ></svg
+    >
+    Cargando
+  </div>
+</div>
+
+<style>
+  .loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background);
+    z-index: var(--loader-layer);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .loader.hide {
+    display: none;
+  }
+
+  .loader .spinner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .loader .spinner svg {
+    width: 36px;
+    height: 36px;
+    color: var(--color-primary);
+  }
+
+  .loader .spinner p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+</style>
+
+
+<script>
+    const loader = document.querySelector('.loader') as HTMLDivElement;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loader.classList.add('hide');
+    });
+</script>

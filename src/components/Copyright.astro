@@ -1,0 +1,101 @@
+---
+interface Props {
+    brand?: string;   
+    year?: number;
+    bgColor?: string;
+    textColor?: string; 
+}
+
+const {brand = "Inadaptado.cl", year = new Date().getFullYear(), bgColor = "#000000", textColor = "#ffffff" } = Astro.props;
+---
+
+<section class="copyright" style={{backgroundColor: bgColor, color: textColor}}>
+    <div class="wrapper main-wrapper">
+        <p class="text">© {year} {brand} <span class="separator">|</span> <span class="rights">Todos los derechos reservados.</span></p>
+        <div class="msg">
+            <p>Hecho con <span class="heart">❤</span> por </p>
+            <a href="https://inadaptado.cl" target="_blank">
+                <img src="/logo_inadaptado_bl.png" alt="Inadaptado">
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .copyright {
+        width: 100%;
+        height: max-content;
+        padding: 1.5rem;
+    }
+
+    .copyright .wrapper {
+        text-align: center;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .copyright .wrapper .text {
+        font-size: .8rem;
+        font-weight: 600;
+    } 
+
+    .copyright .wrapper .text .separator {
+        font-size: .8rem;
+        font-weight: 300;
+        margin: 0 .5rem;
+    }
+
+    .copyright .wrapper .text .rights {
+        font-size: .8rem;
+        font-weight: 300;
+    }
+
+    .copyright .wrapper .msg {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        font-size: .8rem;
+        font-weight: 300;
+    } 
+
+    .copyright .wrapper .msg .heart {
+        color: var(--color-secondary);
+        margin: 0 .1rem;
+    }
+
+    .copyright .wrapper .msg a {
+       color: var(--color-light);
+       text-decoration: none;
+       text-transform: uppercase;
+       letter-spacing: 2px;
+       font-weight: 700;
+    }
+
+   .copyright .wrapper .msg a img {
+        width: 100px;
+        height: auto;
+   }
+
+    @media only screen and (max-width: 768px) {
+        .copyright .wrapper {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-medium);
+        }
+
+        .copyright .wrapper .text .separator {
+            display: none;
+        }
+
+        .copyright .wrapper .text .rights {
+            display: block;
+        }
+    }
+
+
+</style>

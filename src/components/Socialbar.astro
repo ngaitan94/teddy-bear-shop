@@ -1,0 +1,108 @@
+---
+
+---
+
+<aside class="socialbar">
+    <ul>
+        <li>
+            <a href="">
+                <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                >
+                    <path d="M4 4m0 4a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
+                    <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                    <path d="M16.5 7.5l0 .01" />
+                </svg>
+            </a>
+        </li>
+
+        <li>
+            <a href="">
+                <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                >
+                    <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+                    <path d="M8 11l0 5" />
+                    <path d="M8 8l0 .01" />
+                    <path d="M12 16l0 -5" />
+                    <path d="M16 16v-3a2 2 0 0 0 -4 0" />
+                </svg>
+            </a>
+        </li>
+    </ul>
+</aside>
+
+<style>
+    .socialbar {
+        background-color: var(--color-primary);
+        padding: .5rem;
+        border-radius: var(--border-radius-small) 0 0 var(--border-radius-small);
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+
+        position: fixed;
+        top: 50%;
+        right: 0;
+        z-index: var(--menu-layer);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-50%) translateX(100%);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .socialbar.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-50%) translateX(0%);
+    }
+
+    .socialbar ul {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: .5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .socialbar ul li a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--color-light);
+    }
+
+    .socialbar ul li a svg {
+        width: 2rem;
+        height: 2rem;
+    }
+</style>
+
+<script>
+    const socialbar = document.querySelector('.socialbar') as HTMLDivElement;
+
+    document.addEventListener('DOMContentLoaded', startSocialbar);
+
+    function startSocialbar() {
+        setTimeout(() => {
+            socialbar.classList.add('active');
+        }, 3000); // 3 seconds
+    }
+</script>

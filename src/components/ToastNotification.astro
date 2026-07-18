@@ -1,0 +1,17 @@
+---
+import '@/styles/toast.css';
+---
+
+<div id="toast-container" class="toast-container" aria-live="polite" aria-label="Notificaciones"></div>
+
+<script>
+    import { showToastNotification } from '@/js/toast.js';
+
+    declare global {
+        interface Window {
+            showToastNotification: typeof showToastNotification;
+        }
+    }
+
+    window.showToastNotification = showToastNotification;
+</script>
