@@ -15,32 +15,34 @@ const { href = '#', clase = '', variant = 'primary' }: Props = Astro.props;
 <style>
     .btn {
         display: inline-block;
-        padding: .7rem 1rem;
+        padding: .85rem 2rem;
         background-color: var(--color-primary);
         color: var(--color-light);
-        min-width: 150px;
+        min-width: 180px;
         text-align: center;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        font-size: .8rem;
-        transform: rotate(0);
+        letter-spacing: 0.03em;
+        font-size: .9rem;
+        border-radius: var(--border-radius);
         transition: var(--transition);
+        text-decoration: none;
     }
 
     .btn:hover {
-        transform: rotate(-2deg);
         background-color: var(--color-primary-dark);
         color: var(--color-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--color-shadow-dark);
     }
 
     .btn.secondary {
-        background-color: var(--color-secondary);
+        background-color: transparent;
         color: var(--color-light);
+        border: 2px solid rgba(255,255,255,0.3);
     }
 
     .btn.secondary:hover {
-        background-color: var(--color-secondary-dark);
-        color: var(--color-light);
+        background-color: rgba(255,255,255,0.1);
+        border-color: var(--color-light);
     }
 </style>

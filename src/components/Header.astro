@@ -3,40 +3,19 @@ import Brand from './Brand.astro';
 ---
 
 <header class="header">
-
     <div class="topbar">
         <div class="main-wrapper flex-row flex-align-center">
             <div class="contact">
-                <a href="">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="36"
-                    height="36"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
+                <a href="mailto:hola@teddybears.cl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
                         <path d="M3 7l9 6l9 -6" />
                     </svg>
-                    info@inadaptado.cl
+                    hola@teddybears.cl
                 </a>
                 
-                <a href="">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="36"
-                    height="36"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
+                <a href="https://wa.me/56912345678">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
                         <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
                     </svg>
@@ -45,57 +24,16 @@ import Brand from './Brand.astro';
             </div>
 
             <div class="social flex-row">
-                <h3 class="title">Síguenos en:</h3>
-                <a href="">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
+                <h3 class="title">Síguenos:</h3>
+                <a href="https://instagram.com/teddybears.cl" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 4m0 4a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
                         <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
                         <path d="M16.5 7.5l0 .01" />
                     </svg>
                 </a>
-
-                <a href="">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
-                        <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-                        <path d="M8 11l0 5" />
-                        <path d="M8 8l0 .01" />
-                        <path d="M12 16l0 -5" />
-                        <path d="M16 16v-3a2 2 0 0 0 -4 0" />
-                    </svg>
-                </a>
-
-                <a href="">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
+                <a href="https://tiktok.com/@teddybears.cl" aria-label="TikTok">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" />
                     </svg>
                 </a>
@@ -105,82 +43,47 @@ import Brand from './Brand.astro';
 
     <nav class="navbar">
         <div class="wrapper main-wrapper">
-            <Brand src='/logo_inadaptado_bl.png' href='/' />
+            <Brand src='/logo.svg' href='/' alt="Teddy Bear Shop" />
 
             <ul class="list">
                 <li class="item">
                     <a href="/" class="link">Inicio</a>
                 </li>
                 <li class="item">
-                    <a href="/" class="link">Nosotros</a>
+                    <a href="/peluches" class="link">Peluches</a>
                 </li>
                 <li class="item">
-                    <a href="/" class="link">Servicios</a>
+                    <a href="/como-funciona" class="link">Cómo Funciona</a>
                 </li>
                 <li class="item">
-                    <a href="/" class="link">Proyectos</a>
+                    <a href="/personalizar" class="link">Personalizar</a>
                 </li>
                 <li class="item">
-                    <a href="/" class="link">Team</a>
+                    <a href="/contacto" class="link">Contacto</a>
                 </li>
                 <li class="item">
-                    <a href="/" class="link">Blog</a>
-                </li>
-                <li class="item">
-                    <a href="/" class="link">Contacto</a>
-                </li>
-                <li class="item">
-                    <a href="/" class="link">
-                        Cotiza ahora
-                        <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="36"
-                        height="36"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        >
-                            <path d="M5 12h.5m3 0h1.5m3 0h6" />
-                            <path d="M15 16l4 -4" />
-                            <path d="M15 8l4 4" />
+                    <a href="/carrito" class="link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                            <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                            <path d="M17 17h-11v-14h-2" />
+                            <path d="M6 5l14 1l-1 7h-13" />
                         </svg>
+                        Carrito
                     </a>
                 </li>
             </ul>
 
             <div class="switch">
-                <button class="active" id="open-menu-button">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="36"
-                    height="36"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
+                <button class="active" id="open-menu-button" aria-label="Abrir menú">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 6h16" />
                         <path d="M7 12h13" />
                         <path d="M10 18h10" />
                     </svg>
                 </button>
-                <button id="close-menu-button">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="36"
-                    height="36"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    >
+                <button id="close-menu-button" aria-label="Cerrar menú">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 6l-12 12" />
                         <path d="M6 6l12 12" />
                     </svg>
@@ -219,7 +122,6 @@ import Brand from './Brand.astro';
         align-items: center;
         color: var(--color-light);
         font-size: .8rem;
-
         gap: 5px;
         text-decoration: none;
     }
@@ -240,9 +142,14 @@ import Brand from './Brand.astro';
         font-size: .8rem;
     }
 
+    .header .topbar .social .title {
+        font-size: .75rem;
+        font-weight: 400;
+        opacity: .8;
+    }
+
     .header .topbar .social a {
         display: flex;
-        flex-direction: row;
         justify-content: center;
         align-items: center;
         color: var(--color-light);
@@ -251,8 +158,8 @@ import Brand from './Brand.astro';
     }
 
     .header .topbar .social a svg {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
     }
 
     .header .navbar {
@@ -281,38 +188,46 @@ import Brand from './Brand.astro';
     
     .header .navbar .wrapper .list .item {
         display: inline-block;
-
     }
     
     .header .navbar .wrapper .list .item .link {
         color: var(--color-light);
-        font-size: .8rem;
-        font-weight: 300;
+        font-size: .85rem;
+        font-weight: 400;
         text-decoration: none;
+        transition: var(--transition);
+        opacity: .85;
+    }
+
+    .header .navbar .wrapper .list .item .link:hover {
+        opacity: 1;
+        color: var(--color-secondary);
     }
 
     .header .navbar .wrapper .list .item:last-child .link {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         padding: .5rem 1rem;
         background-color: var(--color-primary);
         color: var(--color-light);
-        min-width: 150px;
+        min-width: 120px;
         text-align: center;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         font-size: .8rem;
+        border-radius: var(--border-radius-small);
+        opacity: 1;
+    }
 
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 5px;
+    .header .navbar .wrapper .list .item:last-child .link:hover {
+        background-color: var(--color-primary-dark);
     }
 
     .header .navbar .wrapper .list .item:last-child .link svg {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
     }
 
     .header .navbar .wrapper .switch {
@@ -353,18 +268,15 @@ import Brand from './Brand.astro';
             display: flex;
             width: 100%;
             height: 100vh;
-
             flex-direction: column;
             justify-content: center;
             align-items: center;
-
             position: fixed;
             top: 0;
             left: 0;
             z-index: var(--menu-layer);
-
-            background-color: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(2px);
+            background-color: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(4px);
             transition: all 0.3s ease-in-out;
             visibility: hidden;
             opacity: 0;
@@ -377,9 +289,8 @@ import Brand from './Brand.astro';
 
         .header .navbar .wrapper .list.active .item .link {
             color: var(--color-light);
-            font-size: 1.2rem;
-            font-weight: 300;
-            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 400;
         }
 
         .header .navbar .wrapper .switch {
@@ -392,7 +303,6 @@ import Brand from './Brand.astro';
 <script>
     const openMenuButton = document.querySelector('#open-menu-button') as HTMLButtonElement;
     const closeMenuButton = document.querySelector('#close-menu-button') as HTMLButtonElement;
-
     const menuList = document.querySelector('.header .navbar .wrapper .list') as HTMLUListElement;
 
     openMenuButton.addEventListener('click', () => {

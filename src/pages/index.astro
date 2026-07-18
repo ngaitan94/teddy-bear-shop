@@ -1,8 +1,383 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import VideoHero from '@/components/VideoHero.astro';
+import Button from '@/components/Button.astro';
 ---
 
-<Layout title="Inicio" description="Inicio de la página">
-	<VideoHero />
+<Layout title="Teddy Bear Shop — El regalo que habla por ti" description="Peluches personalizados con tu mensaje de voz. El regalo perfecto para Chile.">
+
+	<section class="hero">
+		<div class="hero-bg">
+			<div class="hero-overlay"></div>
+		</div>
+		<div class="hero-content main-wrapper">
+			<span class="badge">🇨🇱 Hecho en Chile</span>
+			<h1>
+				<span class="hero-headline">El regalo</span>
+				<span class="hero-accent">que habla por ti</span>
+			</h1>
+			<p class="hero-sub">Elige tu peluche, graba un mensaje de voz de 10 segundos y sorprende a quien más quieres. Simple, emocionante, inolvidable.</p>
+			<div class="hero-actions">
+				<Button href="/peluches" variant="primary">Elegir mi peluche</Button>
+				<Button href="/como-funciona" variant="secondary">Cómo funciona</Button>
+			</div>
+		</div>
+	</section>
+
+	<section class="steps">
+		<div class="main-wrapper">
+			<h2 class="section-title">Así de fácil funciona</h2>
+			<div class="steps-grid">
+				<div class="step-card">
+					<div class="step-number">1</div>
+					<h3>Elige tu peluche</h3>
+					<p>Selecciona entre nuestros adorables peluches el que más le guste a esa persona especial.</p>
+				</div>
+				<div class="step-card">
+					<div class="step-number">2</div>
+					<h3>Graba tu mensaje</h3>
+					<p>Usa tu celular o computador. Graba hasta 10 segundos con tu voz, un chiste, una canción o lo que quieras.</p>
+				</div>
+				<div class="step-card">
+					<div class="step-number">3</div>
+					<h3>Elige el packaging</h3>
+					<p>Desde una caja básica hasta un estuche premium con luces. Tú decides cómo llega tu sorpresa.</p>
+				</div>
+				<div class="step-card">
+					<div class="step-number">4</div>
+					<h3>Recibe y emociona</h3>
+					<p>Lo enviamos a todo Chile. Cuando aprieten la patita, escucharán tu voz. Magia pura.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="products">
+		<div class="main-wrapper">
+			<h2 class="section-title">Nuestros Peluches</h2>
+			<p class="section-sub">Cada uno viene con un mini-parlante oculto listo para tu mensaje.</p>
+			<div class="products-grid">
+				<article class="product-card">
+					<div class="product-image">
+						<img src="/assets/products/bear-brown.svg" alt="Osito Café" />
+					</div>
+					<h3>Osito Café</h3>
+					<p class="product-desc">Clásico y tierno. El favorito de todos.</p>
+					<p class="product-price">Desde $24.990</p>
+					<Button href="/personalizar?product=bear-brown" variant="primary">Lo quiero</Button>
+				</article>
+				<article class="product-card">
+					<div class="product-image">
+						<img src="/assets/products/bunny-white.svg" alt="Conejito Blanco" />
+					</div>
+					<h3>Conejito Blanco</h3>
+					<p class="product-desc">Suave, esponjoso y adorable.</p>
+					<p class="product-price">Desde $24.990</p>
+					<Button href="/personalizar?product=bunny-white" variant="primary">Lo quiero</Button>
+				</article>
+				<article class="product-card">
+					<div class="product-image">
+						<img src="/assets/products/puppy-golden.svg" alt="Perrito Golden" />
+					</div>
+					<h3>Perrito Golden</h3>
+					<p class="product-desc">El mejor amigo del hombre… con tu voz.</p>
+					<p class="product-price">Desde $26.990</p>
+					<Button href="/personalizar?product=puppy-golden" variant="primary">Lo quiero</Button>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="testimonial">
+		<div class="main-wrapper">
+			<blockquote>
+				“Le regalé un osito a mi mamá para su cumpleaños con un mensaje grabado. Lloró de la emoción. Nunca había dado un regalo tan especial.”
+			</blockquote>
+			<cite>— Camila, Santiago</cite>
+		</div>
+	</section>
+
+	<section class="cta">
+		<div class="main-wrapper">
+			<h2>¿Listo para hacer llorar de alegría?</h2>
+			<p>Elige, graba y envía. Tu mensaje espera en un peluche.</p>
+			<Button href="/peluches" variant="primary">Comenzar ahora</Button>
+		</div>
+	</section>
+
 </Layout>
+
+<style>
+	/* Hero */
+	.hero {
+		position: relative;
+		min-height: 90vh;
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		background: linear-gradient(135deg, #2C1810 0%, #8B5E3C 50%, #A67B5B 100%);
+	}
+
+	.hero-bg {
+		position: absolute;
+		inset: 0;
+		z-index: var(--bg-layer);
+		background: radial-gradient(ellipse at 30% 50%, rgba(245, 230, 211, 0.15) 0%, transparent 60%);
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: var(--text-layer);
+		padding: 4rem 0;
+		max-width: 800px;
+	}
+
+	.badge {
+		display: inline-block;
+		background-color: rgba(255,255,255,0.15);
+		color: var(--color-secondary);
+		padding: .4rem 1rem;
+		border-radius: 50px;
+		font-size: .85rem;
+		font-weight: 600;
+		margin-bottom: 1.5rem;
+		backdrop-filter: blur(4px);
+	}
+
+	.hero-content h1 {
+		margin-bottom: 1.5rem;
+	}
+
+	.hero-headline {
+		display: block;
+		font-size: 3.5rem;
+		font-weight: 300;
+		color: var(--color-secondary);
+		line-height: 1.1;
+	}
+
+	.hero-accent {
+		display: block;
+		font-size: 4.5rem;
+		font-weight: 800;
+		color: var(--color-light);
+		line-height: 1.1;
+	}
+
+	.hero-sub {
+		font-size: 1.2rem;
+		color: rgba(255,255,255,0.85);
+		line-height: 1.6;
+		margin-bottom: 2rem;
+		max-width: 600px;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	/* Steps */
+	.steps {
+		padding: 5rem 0;
+		background-color: var(--color-background);
+	}
+
+	.section-title {
+		font-size: 2.2rem;
+		font-weight: 700;
+		text-align: center;
+		margin-bottom: .5rem;
+		color: var(--color-dark);
+	}
+
+	.section-sub {
+		text-align: center;
+		color: var(--color-dark-grey);
+		margin-bottom: 3rem;
+		font-size: 1.1rem;
+	}
+
+	.steps-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--gap-large);
+		margin-top: 3rem;
+	}
+
+	.step-card {
+		text-align: center;
+		padding: 2rem 1.5rem;
+		background-color: var(--color-light);
+		border-radius: var(--border-radius-large);
+		box-shadow: 0 4px 20px var(--color-shadow);
+		transition: var(--transition);
+	}
+
+	.step-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 30px var(--color-shadow-dark);
+	}
+
+	.step-number {
+		width: 50px;
+		height: 50px;
+		border-radius: 50%;
+		background-color: var(--color-primary);
+		color: var(--color-light);
+		font-size: 1.5rem;
+		font-weight: 700;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 auto 1rem;
+	}
+
+	.step-card h3 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin-bottom: .5rem;
+		color: var(--color-dark);
+	}
+
+	.step-card p {
+		font-size: .9rem;
+		color: var(--color-dark-grey);
+		line-height: 1.5;
+	}
+
+	/* Products */
+	.products {
+		padding: 5rem 0;
+		background-color: var(--color-secondary-light);
+	}
+
+	.products-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--gap-xlarge);
+		margin-top: 3rem;
+	}
+
+	.product-card {
+		background-color: var(--color-light);
+		border-radius: var(--border-radius-large);
+		padding: 2rem;
+		text-align: center;
+		box-shadow: 0 4px 20px var(--color-shadow);
+		transition: var(--transition);
+	}
+
+	.product-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 30px var(--color-shadow-dark);
+	}
+
+	.product-image {
+		width: 200px;
+		height: 200px;
+		margin: 0 auto 1.5rem;
+		background-color: var(--color-secondary-light);
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.product-image img {
+		width: 80%;
+		height: 80%;
+		object-fit: contain;
+	}
+
+	.product-card h3 {
+		font-size: 1.3rem;
+		font-weight: 600;
+		color: var(--color-dark);
+		margin-bottom: .5rem;
+	}
+
+	.product-desc {
+		font-size: .9rem;
+		color: var(--color-dark-grey);
+		margin-bottom: .5rem;
+	}
+
+	.product-price {
+		font-size: 1.4rem;
+		font-weight: 700;
+		color: var(--color-primary);
+		margin-bottom: 1.5rem;
+	}
+
+	/* Testimonial */
+	.testimonial {
+		padding: 5rem 0;
+		background-color: var(--color-dark);
+		color: var(--color-light);
+		text-align: center;
+	}
+
+	.testimonial blockquote {
+		font-size: 1.5rem;
+		font-weight: 300;
+		font-style: italic;
+		line-height: 1.6;
+		max-width: 700px;
+		margin: 0 auto 1rem;
+		color: var(--color-secondary);
+	}
+
+	.testimonial cite {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--color-primary-light);
+		font-style: normal;
+	}
+
+	/* CTA */
+	.cta {
+		padding: 5rem 0;
+		text-align: center;
+		background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+		color: var(--color-light);
+	}
+
+	.cta h2 {
+		font-size: 2.2rem;
+		font-weight: 700;
+		margin-bottom: 1rem;
+	}
+
+	.cta p {
+		font-size: 1.2rem;
+		opacity: .9;
+		margin-bottom: 2rem;
+	}
+
+	@media only screen and (max-width: 768px) {
+		.hero-content h1 {
+			font-size: 2rem;
+		}
+
+		.hero-headline {
+			font-size: 2rem;
+		}
+
+		.hero-accent {
+			font-size: 2.5rem;
+		}
+
+		.steps-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.products-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.section-title {
+			font-size: 1.8rem;
+		}
+	}
+</style>
