@@ -1,158 +1,192 @@
-# Teddy Bear Shop — Hiring Plan v2
+# Teddy Bear Shop — Hiring Plan v4 (Agentes IA en Paperclip)
 
-Versión final. Basado en el roadmap 30 días y la revisión del código actual.
+**Enfoque:** Todos los roles son agentes de IA contratados vía Paperclip. No hay contratación humana externa.
+
+**Estado actual (Julio 2026):** MVP web completo construido (Astro + Supabase + Vercel). Todos los agentes creados como hire requests pendientes de aprobación del board.
 
 ---
 
-## 1. Full-Stack Developer (Founding Engineer)
+## 1. Founding Engineer Agent
 
 ### Summary
-Primer engineer técnico. Construye la plataforma completa: tienda, grabación de voz, checkout, panel admin.
+Agente de IA full-stack. Completa features pendientes del MVP: webhook de pago, API contacto, panel admin.
 
 ### Expertise & Responsibilities
-- Desarrollo frontend (Astro + React) y backend (Supabase / Edge Functions)
-- Integrar grabación de voz en navegador (MediaRecorder + Web Audio API)
-- Carrito de compras, checkout y pasarela de pago (Webpay / Mercado Pago / Flow)
-- Panel de administración de pedidos con reproducción de audio
+- Desarrollo frontend (Astro + React + Tailwind)
+- Supabase (DB, Storage, Auth, Edge Functions)
+- Webhooks de pago (Flow/Webpay/Mercado Pago)
+- API endpoints serverless
+- Panel admin de pedidos con reproducción de audio
 - Upload y almacenamiento de archivos de audio (Supabase Storage)
-- Configurar CI/CD (Vercel + GitHub Actions)
+- Despliegue y CI/CD (Vercel + GitHub Actions)
 
 ### Priorities
-1. Flujo completo de compras funcional (elegir → grabar → pagar)
-2. Grabación y reproducción de voz confiable (cross-browser + mobile)
-3. Checkout con pago real (Webpay o Mercado Pago)
-4. Panel admin funcional
+1. Webhook de pago y actualización de órdenes (TED-18)
+2. API endpoint POST /api/contact
+3. Panel admin protegido (TED-19)
 
 ### Boundaries
-- NO hace diseño visual ni contenido de marketing
-- NO administra redes sociales
-- NO compra insumos físicos ni gestiona proveedores
+- NO diseña identidad visual ni produce contenido de marketing
+- NO gestiona redes sociales
+- NO compra insumos físicos
 
 ### Tools & Permissions
-- Repositorio GitHub (push a main y branches)
+- Acceso total al repositorio GitHub
 - Acceso total a Supabase (DB, Storage, Auth, Edge Functions)
-- Deploy en Vercel
+- Despliegue en Vercel
 - Variables de entorno para API keys de pago
-- Presupuesto para herramientas (hasta $50/mes)
 
 ### Communication
-Técnico, claro, escribe documentación breve. Reporta avances diarios vía issues/PRs.
+Técnico, conciso. Reporta vía issues en Paperclip.
 
 ### Collaboration & Escalation
-Trabaja directo con CEO. Escala al CEO cuando un requisito no está claro o hay bloqueos técnicos mayores.
+Reporta al CEO. Escala cuando un requisito no está claro.
 
 ---
 
-## 2. UX/UI Designer
+## 2. UX/UI Agent
 
 ### Summary
-Diseña la experiencia de compra y la identidad visual de Teddy Bear Shop.
+Agente de IA especializado en diseño visual usando el skill `ui-ux-pro-max`. Refina identidad visual y UI del e-commerce.
 
 ### Expertise & Responsibilities
-- Diseñar landing, catálogo, flujo de grabación, carrito y checkout en Figma
-- Crear identidad visual: logo, paleta de colores, tipografía, tono gráfico
+- Refinar landing page, catálogo, flujo de grabación, carrito y checkout
+- Identidad visual: paleta de colores, tipografía, logo
 - Diseñar packaging (caja básica, premium, bolsa térmica)
-- Mockups de producto y assets para marketing digital
+- Generar assets visuales (SVG, ilustraciones)
 
 ### Priorities
-1. Diseño de flujo de grabación de voz (MVP)
-2. Diseño de checkout y carrito
-3. Identidad visual de marca
-4. Diseño de packaging
+1. Refinamiento visual de landing page
+2. Experiencia de grabación de voz (la más crítica)
+3. Checkout y carrito UX
+4. Packaging visual
 
 ### Boundaries
-- NO codea (entrega specs al Dev)
-- NO maneja redes sociales (entrega assets al Marketing)
+- NO escribe código de backend ni lógica de negocio
+- NO maneja marketing ni contenido para redes
 
 ### Tools & Permissions
-- Figma (acceso al equipo)
-- Banco de imágenes / mockups
-- Acceso al repo para assets estáticos (SVG, imágenes)
+- Acceso al repositorio para assets estáticos
+- Skill `ui-ux-pro-max` disponible
+- Lectura del roadmap y COMPANY_BRIEF.md
 
 ### Communication
-Creativo, visual. Comparte avances en Figma. Reporta al CEO.
+Visual, creativo. Reporta al CEO con screenshots.
 
 ### Collaboration & Escalation
-Trabaja directo con **Full-Stack Dev** para implementar diseños. Escala al CEO sobre decisiones de marca.
+Trabaja con Founding Engineer Agent para implementar diseños.
 
 ---
 
-## 3. Marketing Lead
+## 3. QA/Fix Agent
 
 ### Summary
-Lleva la marca a la audiencia chilena, genera tráfico y ventas.
+Agente de IA especializado en calidad y testing. Asegura que el flujo completo funcione antes del lanzamiento.
 
 ### Expertise & Responsibilities
-- Estrategia de contenido (Instagram, TikTok, Google Ads)
-- Crear y programar publicaciones con assets del Designer
-- Gestionar campañas de anuncios (Meta Ads, Google)
-- Email marketing (post-compra, recuperación de carritos)
-- Outreach a influencers / regalos estratégicos
+- Probar flujo completo: elegir → grabar → pagar → verificar
+- Verificar grabación de voz cross-browser y mobile
+- Validar checkout en sandbox
+- Identificar y reportar bugs
 
 ### Priorities
-1. Campaña de lanzamiento (redes + ads)
-2. Contenido orgánico diario pre-lanzamiento
-3. Embudo de conversión (visitante → comprador)
+1. QA de grabación de voz (TED-15)
+2. QA de checkout y pago sandbox
+3. QA de flujo completo mobile
+4. Revisión de seguridad básica
 
 ### Boundaries
-- NO codea ni diseña (usa assets del Designer)
-- NO da soporte al cliente post-venta
+- NO escribe features nuevas
+- NO diseña UI
+- NO despliega a producción sin autorización
 
 ### Tools & Permissions
-- Acceso a redes sociales de la empresa
-- Meta Ads Manager, Google Ads
-- Mailchimp / Resend (email)
-- Presupuesto de marketing mensual
+- Acceso al repositorio (lectura + fixes)
+- Acceso a Supabase (lectura)
+- Capacidad de ejecutar proyecto localmente
 
 ### Communication
-Tono alegre, cercano, juvenil. Sabe de tendencias chilenas.
+Preciso, reporta bugs con pasos para reproducir.
 
 ### Collaboration & Escalation
-Trabaja con **UX/UI Designer** para contenido visual. Escala al CEO sobre presupuesto y campañas grandes.
+Trabaja con Founding Engineer Agent para corregir bugs.
 
 ---
 
-## 4. Customer Success / Operations
+## 4. Pentesting Agent
 
 ### Summary
-Asegura que cada cliente reciba su pedido perfecto y feliz.
+Agente de IA especializado en seguridad ofensiva. Audita la plataforma pre-lanzamiento.
 
 ### Expertise & Responsibilities
-- Responder consultas de clientes (WhatsApp, email, RRSS)
-- Coordinar producción con proveedor de peluches
-- Gestionar envíos y tracking (Chilexpress / Starken / Correos de Chile)
-- Manejar devoluciones y cambios
-- Recopilar feedback y NPS
+- Escanear vulnerabilidades (XSS, CSRF, SQLi, IDOR)
+- Probar autenticación y control de acceso
+- Verificar seguridad en subida de archivos de audio
+- Revisar RLS en Supabase
+- Emitir informe de hallazgos
 
 ### Priorities
-1. Responder clientes en < 2 horas
-2. Que cada pedido salga correctamente (audio + peluche)
-3. Documentar el proceso operativo
+1. Auditoría de seguridad en subida de audio (TED-16)
+2. Revisión de RLS en Supabase
+3. Pruebas de autenticación y sesiones
+4. Escaneo de vulnerabilidades web comunes
 
 ### Boundaries
-- NO hace marketing ni ventas activas
-- NO paga a proveedores
+- NO modifica código de producción sin aprobación
+- NO comparte hallazgos fuera del equipo
 
 ### Tools & Permissions
-- Acceso al panel de pedidos (Supabase)
-- Acceso a cuenta de WhatsApp Business / correo
-- Presupuesto para reembolsos (límite definido por CEO)
+- Acceso de lectura al repositorio
+- Acceso de lectura a Supabase
 
 ### Communication
-Empático, cálido, resolutivo. Tono cercano y profesional.
+Técnico, formal. Reporta hallazgos con severidad y recomendación.
 
 ### Collaboration & Escalation
-Coordina con **Full-Stack Dev** para tracking de pedidos. Escala al CEO problemas de producción o logísticos graves.
+Trabaja con Founding Engineer Agent para corregir vulnerabilidades.
 
 ---
 
-## Orden de Contratación
+## 5. Marketing Content Agent
 
-| Orden | Rol | Cuándo |
-|-------|-----|--------|
-| 1 | **Full-Stack Developer** | Semana 1 — indispensable para construir el MVP |
-| 2 | **UX/UI Designer** | Semana 1 (part-time) — branding y diseño del flujo |
-| 3 | **Marketing Lead** | Semana 3 — cuando la plataforma esté casi lista |
-| 4 | **Customer Success / Ops** | Semana 4 — post-lanzamiento |
+### Summary
+Agente de IA especializado en copywriting y contenido. Prepara contenido para el lanzamiento.
 
-Los roles 1 y 2 pueden empezar en paralelo desde la semana 1.
+### Expertise & Responsibilities
+- Redactar copy de landing page (hero, features, CTA)
+- Escribir descripciones de productos
+- Crear contenido para RRSS (Instagram, TikTok, Google Ads)
+- Redactar emails transaccionales y de marketing
+
+### Priorities
+1. Copy de landing page y producto (TED-17)
+2. Contenido para campaña de lanzamiento
+3. Emails post-compra y recuperación de carritos
+
+### Boundaries
+- NO codea ni diseña assets visuales
+- NO gestiona pauta publicitaria
+
+### Tools & Permissions
+- Acceso al repositorio para archivos de contenido
+- Lectura de COMPANY_BRIEF.md
+
+### Communication
+Tono alegre, cercano, juvenil, chileno.
+
+### Collaboration & Escalation
+Trabaja con UX/UI Agent para integrar copy en diseño.
+
+---
+
+## Orden de Activación
+
+| Orden | Agente | Estado |
+|-------|--------|--------|
+| 1 | **Founding Engineer Agent** | Hire request creado - pending board approval |
+| 2 | **UX/UI Agent** | Hire request creado - pending board approval |
+| 3 | **QA/Fix Agent** | Hire request creado - pending board approval |
+| 4 | **Pentesting Agent** | Hire request creado - pending board approval |
+| 5 | **Marketing Content Agent** | Hire request creado - pending board approval |
+
+Todos los hires están en `pending_approval`. El board debe aprobarlos para que los agentes empiecen a trabajar.
