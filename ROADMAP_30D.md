@@ -68,11 +68,11 @@ Objetivo: **MVP funcional con 10+ pedidos piloto reales.**
 - [ ] Panel admin de pedidos
 
 ### Operaciones (CEO - TED-20, TED-21)
-- [ ] Definir costos, márgenes y precio final
-- [ ] Dominio .cl para producción
-- [ ] Pedido de muestra a proveedor
-- [ ] Campaña de lanzamiento
-- [ ] 10+ pedidos reales + NPS
+- [x] Definir costos, márgenes y precio final (COSTOS_MARGENES_PRECIOS.md)
+- [ ] Dominio .cl para producción (teddybearshop.cl)
+- [ ] Pedido de muestra a proveedor (3-5 unidades)
+- [ ] Campaña de lanzamiento (IG/TikTok + email)
+- [ ] 10+ pedidos reales + NPS > 60
 
 ---
 

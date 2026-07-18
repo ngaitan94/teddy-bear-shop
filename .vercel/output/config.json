@@ -1,0 +1,148 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_astro/(.*)$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/404/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/admin/audio/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/admin/login/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/admin/logout/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/admin/pedidos/([^/]+?)/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/admin/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/admin/login/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/admin/orders/([^/]+?)/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/contact/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/orders/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/payments/webhook/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/payments/webpay/confirm/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/payments/webpay/init/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/api/payments/webpay/status/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/blog/ideas-regalos-originales-chile/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/blog/regalo-que-habla-por-ti/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/blog/relaciones-a-distancia-consejos/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/carrito/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/checkout/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/como-funciona/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/contacto/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/pago/confirmacion/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/pago/exito/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/pago/fallido/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/pedido/([^/]+?)/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/peluches/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/personalizar/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/producto/([^/]+?)/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/terminos-y-condiciones/?$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/$",
+			"dest": "/_isr?x_astro_path=$0"
+		},
+		{
+			"src": "^/.*$",
+			"dest": "_render",
+			"status": 404
+		}
+	]
+}

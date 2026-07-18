@@ -1,0 +1,1180 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="Checkout — Teddy Bear Shop" description="Completa tu compra: datos de envío y pago">
+  <section class="checkout-page">
+    <div class="main-wrapper">
+      <!-- Progress Steps -->
+      <nav class="checkout-progress" aria-label="Pasos del checkout">
+        <ol class="progress-steps">
+          <li class="progress-step active" data-step="1">
+            <span class="step-number">1</span>
+            <span class="step-label">Envío</span>
+          </li>
+          <li class="progress-step" data-step="2">
+            <span class="step-number">2</span>
+            <span class="step-label">Pago</span>
+          </li>
+          <li class="progress-step" data-step="3">
+            <span class="step-number">3</span>
+            <span class="step-label">Confirmación</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="checkout-grid">
+        <!-- Form Section -->
+        <div class="checkout-form-section">
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <!-- Contact Info -->
+            <fieldset class="form-section">
+              <legend>Información de contacto</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email <span class="required">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@email.cl" />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Teléfono <span class="required">*</span></label>
+                  <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+56 9 1234 5678" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Shipping Address -->
+            <fieldset class="form-section">
+              <legend>Dirección de envío</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">Nombre <span class="required">*</span></label>
+                  <input type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="Juan" />
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Apellido <span class="required">*</span></label>
+                  <input type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="Pérez" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="address">Dirección <span class="required">*</span></label>
+                  <input type="text" id="address" name="address" required autocomplete="street-address" placeholder="Av. Providencia 123, Depto 45" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="region">Región <span class="required">*</span></label>
+                  <select id="region" name="region" required autocomplete="address-level1">
+                    <option value="">Selecciona tu región</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="commune">Comuna <span class="required">*</span></label>
+                  <select id="commune" name="commune" required autocomplete="address-level2" disabled>
+                    <option value="">Primero selecciona región</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">Ciudad <span class="required">*</span></label>
+                  <input type="text" id="city" name="city" required autocomplete="address-level3" placeholder="Santiago" />
+                </div>
+                <div class="form-group">
+                  <label for="postalCode">Código Postal</label>
+                  <input type="text" id="postalCode" name="postalCode" autocomplete="postal-code" placeholder="7500000" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="address2">Referencias / Instrucciones de entrega</label>
+                <textarea id="address2" name="address2" rows="2" placeholder="Ej: Edificio azul, portería 24h, timbre 45"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- Order Notes -->
+            <fieldset class="form-section">
+              <legend>Notas del pedido (opcional)</legend>
+              <div class="form-group">
+                <textarea id="notes" name="notes" rows="3" placeholder="Mensaje para el vendedor, instrucciones especiales, etc."></textarea>
+              </div>
+            </fieldset>
+
+            <!-- Continue to Payment -->
+            <div class="form-actions">
+              <button type="button" id="continue-payment" class="btn btn-primary btn-full" disabled>
+                Continuar al pago
+              </button>
+              <p class="form-hint">Al continuar, aceptas nuestros <a href="/terminos-y-condiciones">Términos y Condiciones</a></p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="checkout-summary-section">
+          <div class="checkout-summary-card" id="checkout-summary">
+            <h2>Resumen del pedido</h2>
+            
+            <ul class="checkout-items" id="checkout-items" role="list">
+              <!-- Items rendered by JS -->
+            </ul>
+
+            <div class="checkout-summary-rows">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">$0</span>
+              </div>
+              <div class="summary-row">
+                <span>Envío</span>
+                <span id="checkout-shipping">Calculando...</span>
+              </div>
+              <div class="summary-row checkout-total">
+                <span>Total</span>
+                <span id="checkout-total">$0</span>
+              </div>
+            </div>
+
+            <p class="shipping-policy">Envío a todo Chile · Entrega estimada 3-5 días hábiles</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Modal (Step 2) -->
+  <div class="payment-modal-overlay" id="payment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="payment-modal">
+      <header class="payment-modal-header">
+        <h2 id="payment-modal-title">Seleccionar método de pago</h2>
+        <button class="payment-modal-close" id="close-payment-modal" aria-label="Cerrar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      
+      <div class="payment-modal-body">
+        <div class="payment-methods">
+          <label class="payment-method" data-method="webpay">
+            <input type="radio" name="paymentMethod" value="webpay" checked />
+            <div class="payment-method-content">
+              <div class="payment-method-icon webpay-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                  <path d="M9 15h6M12 12v3"/>
+                </svg>
+              </div>
+              <div class="payment-method-info">
+                <span class="payment-method-name">Webpay Plus (Transbank)</span>
+                <span class="payment-method-desc">Tarjetas de débito, crédito y Redcompra</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-method" data-method="mercadopago">
+            <input type="radio" name="paymentMethod" value="mercadopago" />
+            <div class="payment-method-content">
+              <div class="payment-method-icon mp-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+              </div>
+              <div class="payment-method-info">
+                <span class="payment-method-name">Mercado Pago</span>
+                <span class="payment-method-desc">Tarjetas, efectivo, transferencia</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-method" data-method="transfer">
+            <input type="radio" name="paymentMethod" value="transfer" />
+            <div class="payment-method-content">
+              <div class="payment-method-icon transfer-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div class="payment-method-info">
+                <span class="payment-method-name">Transferencia bancaria</span>
+                <span class="payment-method-desc">Paga en 24h para confirmar tu pedido</span>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="payment-total">
+          <div class="payment-total-row">
+            <span>Total a pagar</span>
+            <span id="payment-total">$0</span>
+          </div>
+        </div>
+
+        <button type="button" id="confirm-payment" class="btn btn-primary btn-full" disabled>
+          Pagar ahora
+        </button>
+
+        <p class="payment-security">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Tus datos están protegidos con encriptación SSL
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal (Step 3) -->
+  <div class="success-modal-overlay" id="success-modal" hidden role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+    <div class="success-modal">
+      <div class="success-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <h2 id="success-modal-title">¡Pedido confirmado!</h2>
+      <p class="success-message">Tu pedido <strong id="order-number"></strong> ha sido creado exitosamente.</p>
+      <p class="success-details">Hemos enviado la confirmación a <strong id="order-email"></strong></p>
+      <div class="success-actions">
+        <a href="/" class="btn btn-secondary">Seguir comprando</a>
+        <a href="/pedido/TEST" class="btn btn-primary" id="view-order-btn">Ver mi pedido</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // @ts-nocheck
+    import { formatPriceCLP } from '@/lib/cart';
+
+    // Regiones y comunas de Chile (simplificado)
+    const regionsData = {
+      "Arica y Parinacota": ["Arica", "Camarones", "Putre", "General Lagos"],
+      "Tarapacá": ["Iquique", "Alto Hospicio", "Pozo Almonte", "Camiña", "Colchane", "Huara", "Pica"],
+      "Antofagasta": ["Antofagasta", "Mejillones", "Sierra Gorda", "Taltal", "Calama", "Ollagüe", "San Pedro de Atacama", "Tocopilla", "María Elena"],
+      "Atacama": ["Copiapó", "Caldera", "Tierra Amarilla", "Chañaral", "Diego de Almagro", "Vallenar", "Alto del Carmen", "Freirina", "Huasco"],
+      "Coquimbo": ["La Serena", "Coquimbo", "Andacollo", "La Higuera", "Paihuano", "Vicuña", "Illapel", "Canela", "Los Vilos", "Salamanca", "Ovalle", "Combarbalá", "Monte Patria", "Punitaqui", "Río Hurtado"],
+      "Valparaíso": ["Valparaíso", "Viña del Mar", "Concón", "Quintero", "Puchuncaví", "Quilpué", "Villa Alemana", "Limache", "Olmué", "San Antonio", "Cartagena", "El Tabo", "El Quisco", "Algarrobo", "Santo Domingo", "Casablanca", "Juan Fernández", "San Felipe", "Llaillay", "Putaendo", "Santa María", "Catemu", "Panquehue", "Los Andes", "Calle Larga", "Rinconada", "Nogales", "La Ligua", "Zapallar", "Papudo", "Petorca", "Cabildo", "Hijuelas", "La Calera", "La Cruz", "Nogales"],
+      "Metropolitana de Santiago": ["Santiago", "Cerrillos", "Cerro Navia", "Conchalí", "El Bosque", "Estación Central", "Huechuraba", "Independencia", "La Cisterna", "La Florida", "La Granja", "La Pintana", "La Reina", "Las Condes", "Lo Barnechea", "Lo Espejo", "Lo Prado", "Macul", "Maipú", "Ñuñoa", "Pedro Aguirre Cerda", "Peñalolén", "Providencia", "Pudahuel", "Quilicura", "Quinta Normal", "Recoleta", "Renca", "San Joaquín", "San Miguel", "San Ramón", "Vitacura", "Puente Alto", "Pirque", "San José de Maipo", "Colina", "Lampa", "Tiltil", "San Bernardo", "Buin", "Calera de Tango", "Paine", "Melipilla", "Alhué", "Curacaví", "María Pinto", "San Pedro", "Talagante", "El Monte", "Isla de Maipo", "Padre Hurtado", "Peñaflor"],
+      "Libertador General Bernardo O'Higgins": ["Rancagua", "Codegua", "Coinco", "Coltauco", "Doñihue", "Graneros", "Las Cabras", "Machalí", "Malloa", "Mostazal", "Olivar", "Peumo", "Pichidegua", "Quinta de Tilcoco", "Rengo", "Requínoa", "San Vicente", "Pichilemu", "La Estrella", "Litueche", "Marchigüe", "Navidad", "Paredones", "San Fernando", "Chépica", "Chimbarongo", "Lolol", "Nancagua", "Palmilla", "Peralillo", "Placilla", "Pumanque", "Santa Cruz"],
+      "Maule": ["Talca", "Constitución", "Curepto", "Empedrado", "Maule", "Pelarco", "Pencahue", "Río Claro", "San Clemente", "San Rafael", "Cauquenes", "Chanco", "Pelluhue", "Curicó", "Hualañé", "Licantén", "Molina", "Rauco", "Romeral", "Sagrada Familia", "Teno", "Vichuquén", "Linares", "Colbún", "Longaví", "Parral", "Retiro", "San Javier", "Villa Alegre", "Yerbas Buenas"],
+      "Ñuble": ["Chillán", "Bulnes", "Cobquecura", "Coelemu", "Coihueco", "Chillán Viejo", "El Carmen", "Ninhue", "Ñiquén", "Pemuco", "Pinto", "Portezuelo", "Quillón", "Quirihue", "Ránquil", "San Carlos", "San Fabián", "San Ignacio", "San Nicolás", "Treguaco", "Yungay"],
+      "Biobío": ["Concepción", "Coronel", "Chiguayante", "Florida", "Hualqui", "Lota", "Penco", "San Pedro de la Paz", "Santa Juana", "Talcahuano", "Tomé", "Hualpén", "Lebu", "Arauco", "Cañete", "Contulmo", "Curanilahue", "Los Álamos", "Tirúa", "Los Ángeles", "Antuco", "Cabrero", "Laja", "Mulchén", "Nacimiento", "Negrete", "Quilleco", "Quilaco", "San Rosendo", "Santa Bárbara", "Tucapel", "Yumbel", "Alto Biobío"],
+      "La Araucanía": ["Temuco", "Carahue", "Cholchol", "Cunco", "Curarrehue", "Freire", "Galvarino", "Gorbea", "Lautaro", "Loncoche", "Melipeuco", "Nueva Imperial", "Padre Las Casas", "Perquenco", "Pitrufquén", "Pucón", "Saavedra", "Teodoro Schmidt", "Toltén", "Vilcún", "Villarrica", "Angol", "Collipulli", "Curacautín", "Ercilla", "Lonquimay", "Los Sauces", "Lumaco", "Purén", "Renaico", "Traiguén", "Victoria"],
+      "Los Ríos": ["Valdivia", "Corral", "Lanco", "Los Lagos", "Máfil", "Mariquina", "Paillaco", "Panguipulli", "La Unión", "Futrono", "Lago Ranco", "Río Bueno"],
+      "Los Lagos": ["Puerto Montt", "Calbuco", "Cochamó", "Fresia", "Frutillar", "Los Muermos", "Llanquihue", "Maullín", "Puerto Varas", "Castro", "Ancud", "Chonchi", "Curaco de Vélez", "Dalcahue", "Puqueldón", "Queilén", "Quellón", "Quemchi", "Quinchao", "Osorno", "Puyehue", "Río Negro", "San Juan de la Costa", "San Pablo", "Chaitén", "Futaleufú", "Hualaihué", "Palena"],
+      "Aysén del General Carlos Ibáñez del Campo": ["Coyhaique", "Lago Verde", "Aysén", "Cisnes", "Guaitecas", "Chile Chico", "Río Ibáñez", "Cochrane", "O'Higgins", "Tortel", "Natales", "Torres del Paine"],
+      "Magallanes y de la Antártica Chilena": ["Punta Arenas", "Laguna Blanca", "Río Verde", "San Gregorio", "Porvenir", "Primavera", "Timaukel", "Natales", "Torres del Paine"]
+    };
+
+    // Populate regions
+    const regionSelect = document.getElementById('region');
+    const communeSelect = document.getElementById('commune');
+    
+    Object.keys(regionsData).forEach(region => {
+      const option = document.createElement('option');
+      option.value = region;
+      option.textContent = region;
+      regionSelect.appendChild(option);
+    });
+
+    regionSelect.addEventListener('change', () => {
+      const region = regionSelect.value;
+      communeSelect.innerHTML = '<option value="">Selecciona tu comuna</option>';
+      communeSelect.disabled = !region;
+      
+      if (region && regionsData[region]) {
+        regionsData[region].forEach(commune => {
+          const option = document.createElement('option');
+          option.value = commune;
+          option.textContent = commune;
+          communeSelect.appendChild(option);
+        });
+      }
+      validateForm();
+    });
+
+    // Cart data
+    function getCartItems() {
+      try {
+        return JSON.parse(localStorage.getItem('teddy-bear-cart') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderCheckoutSummary() {
+      const items = getCartItems();
+      const itemsList = document.getElementById('checkout-items');
+      const subtotalEl = document.getElementById('checkout-subtotal');
+      const shippingEl = document.getElementById('checkout-shipping');
+      const totalEl = document.getElementById('checkout-total');
+      const paymentTotalEl = document.getElementById('payment-total');
+
+      if (items.length === 0) {
+        window.location.href = '/carrito';
+        return;
+      }
+
+      itemsList.innerHTML = items.map(item => {
+        const itemTotal = (item.variantPrice + item.packagingPrice) * item.quantity;
+        const name = String(item.productName || '').replace(/[<>"&']/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;','&':'&amp;',"'":'&#39;'})[c] || c);
+        const variant = String(item.variantName || '').replace(/[<>"&']/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;','&':'&amp;',"'":'&#39;'})[c] || c);
+        const packaging = String(item.packagingName || '').replace(/[<>"&']/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;','&':'&amp;',"'":'&#39;'})[c] || c);
+        return `
+          <li class="checkout-item">
+            <div class="checkout-item-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="9" cy="10" r="1.5" fill="currentColor" stroke="none"/>
+                <circle cx="15" cy="10" r="1.5" fill="currentColor" stroke="none"/>
+                <path d="M8 14c0 0 1.5 3 4 3s4-3 4-3" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="checkout-item-info">
+              <h4 class="checkout-item-name">${name}</h4>
+              <p class="checkout-item-variant">${variant} · ${packaging}</p>
+              <p class="checkout-item-qty">Cantidad: ${item.quantity}</p>
+            </div>
+            <span class="checkout-item-price">${formatPriceCLP(itemTotal)}</span>
+          </li>
+        `;
+      }).join('');
+
+      const subtotal = items.reduce((sum, item) => sum + (item.variantPrice + item.packagingPrice) * item.quantity, 0);
+      const shipping = subtotal >= 50000 ? 0 : 4990;
+      const total = subtotal + shipping;
+
+      subtotalEl.textContent = formatPriceCLP(subtotal);
+      shippingEl.textContent = shipping === 0 ? 'Gratis' : formatPriceCLP(shipping);
+      totalEl.textContent = formatPriceCLP(total);
+      paymentTotalEl.textContent = formatPriceCLP(total);
+    }
+
+    // Form validation
+    function validateForm() {
+      const requiredFields = ['email', 'phone', 'firstName', 'lastName', 'address', 'region', 'commune', 'city'];
+      const form = document.getElementById('checkout-form');
+      const continueBtn = document.getElementById('continue-payment');
+      
+      let isValid = true;
+      requiredFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (!field.value.trim()) {
+          isValid = false;
+          field.classList.add('error');
+        } else {
+          field.classList.remove('error');
+        }
+      });
+
+      // Email validation
+      const email = document.getElementById('email').value;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        isValid = false;
+        document.getElementById('email').classList.add('error');
+      }
+
+      // Phone validation (Chile)
+      const phone = document.getElementById('phone').value;
+      const phoneRegex = /^(\+56|56)?[2-9]\d{8}$/;
+      if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+        isValid = false;
+        document.getElementById('phone').classList.add('error');
+      }
+
+      continueBtn.disabled = !isValid;
+      return isValid;
+    }
+
+    // Event listeners for validation
+    document.querySelectorAll('#checkout-form input, #checkout-form select, #checkout-form textarea').forEach(el => {
+      el.addEventListener('input', validateForm);
+      el.addEventListener('change', validateForm);
+    });
+
+    // Continue to payment
+    document.getElementById('continue-payment')?.addEventListener('click', () => {
+      if (validateForm()) {
+        // Update progress steps
+        document.querySelectorAll('.progress-step').forEach((step, i) => {
+          step.classList.toggle('active', i === 1);
+          step.classList.toggle('completed', i === 0);
+        });
+        
+        // Show payment modal
+        document.getElementById('payment-modal').hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    // Payment method selection
+    document.querySelectorAll('.payment-method').forEach(method => {
+      method.addEventListener('click', () => {
+        document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+        method.classList.add('selected');
+        method.querySelector('input[type="radio"]').checked = true;
+        document.getElementById('confirm-payment').disabled = false;
+      });
+    });
+
+    // Close payment modal
+    document.getElementById('close-payment-modal')?.addEventListener('click', () => {
+      document.getElementById('payment-modal').hidden = true;
+      document.body.style.overflow = '';
+    });
+
+    document.getElementById('payment-modal')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('payment-modal').hidden = true;
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Confirm payment - create order
+    document.getElementById('confirm-payment')?.addEventListener('click', async () => {
+      const btn = document.getElementById('confirm-payment');
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+
+      const items = getCartItems();
+      const formData = new FormData(document.getElementById('checkout-form'));
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+
+      const orderData = {
+        items: items.map(item => ({
+          productId: item.productId,
+          variantId: item.variantId,
+          packagingId: item.packagingId,
+          quantity: item.quantity,
+          unitPrice: item.variantPrice + item.packagingPrice,
+          audioUrl: item.audioUrl,
+          audioDuration: item.audioDuration
+        })),
+        customer: {
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          firstName: formData.get('firstName'),
+          lastName: formData.get('lastName'),
+          address: formData.get('address'),
+          address2: formData.get('address2'),
+          region: formData.get('region'),
+          commune: formData.get('commune'),
+          city: formData.get('city'),
+          postalCode: formData.get('postalCode')
+        },
+        notes: formData.get('notes'),
+        paymentMethod
+      };
+
+      try {
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) throw new Error(result.error || 'Error al crear el pedido');
+
+        // Clear cart
+        localStorage.removeItem('teddy-bear-cart');
+        window.dispatchEvent(new CustomEvent('cart-updated'));
+
+        // Handle payment flow based on method
+        if (paymentMethod === 'webpay' && result.paymentUrl) {
+          // Redirect to Webpay payment page
+          window.location.href = result.paymentUrl;
+        } else if (paymentMethod === 'mercadopago' && result.mercadoPagoUrl) {
+          // Redirect to Mercado Pago (not implemented yet)
+          window.location.href = result.mercadoPagoUrl;
+        } else {
+          // Transfer or other methods - show success immediately
+          document.getElementById('payment-modal').hidden = true;
+          
+          document.getElementById('order-number').textContent = result.orderNumber;
+          document.getElementById('order-email').textContent = orderData.customer.email;
+          document.getElementById('view-order-btn').href = `/pedido/${result.orderNumber}`;
+          
+          document.getElementById('success-modal').hidden = false;
+          document.body.style.overflow = 'hidden';
+
+          // Update progress
+          document.querySelectorAll('.progress-step').forEach((step, i) => {
+            step.classList.toggle('active', i === 2);
+            step.classList.toggle('completed', i < 2);
+          });
+        }
+
+      } catch (error) {
+        console.error('Order error:', error);
+        alert('Error al procesar el pedido: ' + error.message);
+        btn.disabled = false;
+        btn.textContent = 'Pagar ahora';
+      }
+    });
+
+    // Initialize
+    renderCheckoutSummary();
+    validateForm();
+
+    // Listen for cart changes
+    window.addEventListener('cart-updated', () => {
+      renderCheckoutSummary();
+      validateForm();
+      const items = getCartItems();
+      if (items.length === 0) {
+        window.location.href = '/carrito';
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'teddy-bear-cart') {
+        renderCheckoutSummary();
+        validateForm();
+      }
+    });
+  </script>
+
+  <style>
+    .checkout-page {
+      padding: 2rem 0 4rem;
+    }
+
+    /* Progress Steps */
+    .checkout-progress {
+      margin-bottom: 3rem;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      right: 50%;
+      height: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    .progress-steps .progress-step:first-child::before {
+      left: -50%;
+    }
+
+    .progress-steps .progress-step:last-child::before {
+      right: -50%;
+    }
+
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 120px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.125rem;
+      transition: all 0.3s ease;
+    }
+
+    .progress-step.active .step-number {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 0 0 4px #fff, 0 0 0 6px #2563eb;
+    }
+
+    .progress-step.completed .step-number {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .progress-step.completed .step-number::after {
+      content: '✓';
+    }
+
+    .step-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .progress-step.active .step-label {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .progress-step.completed .step-label {
+      color: #10b981;
+    }
+
+    /* Grid */
+    .checkout-grid {
+      display: grid;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .checkout-grid {
+        grid-template-columns: 1fr 380px;
+        align-items: start;
+      }
+      .checkout-summary-section {
+        position: sticky;
+        top: 100px;
+      }
+    }
+
+    /* Form Sections */
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .form-section {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .form-section legend {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1e293b;
+      padding: 0 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.875rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      color: #1e293b;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #ef4444;
+    }
+
+    .form-group input.error:focus,
+    .form-group select.error:focus,
+    .form-group textarea.error:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    }
+
+    .form-group input:disabled,
+    .form-group select:disabled {
+      background: #f8fafc;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .form-hint {
+      font-size: 0.8125rem;
+      color: #64748b;
+      text-align: center;
+      margin: 0.5rem 0 0;
+    }
+
+    .form-hint a {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Summary Cards */
+    .checkout-summary-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .checkout-summary-card h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .checkout-items {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .checkout-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .checkout-item-image {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .checkout-item-image svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .checkout-item-info {
+      min-width: 0;
+    }
+
+    .checkout-item-name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 0.25rem;
+    }
+
+    .checkout-item-variant {
+      font-size: 0.8125rem;
+      color: #64748b;
+      margin: 0 0 0.25rem;
+    }
+
+    .checkout-item-qty {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .checkout-item-price {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2563eb;
+      white-space: nowrap;
+    }
+
+    .checkout-summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9375rem;
+      color: #334155;
+    }
+
+    .summary-row span:first-child {
+      color: #64748b;
+    }
+
+    .checkout-total {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #1e293b;
+      padding-top: 0.75rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 0.25rem;
+    }
+
+    .shipping-policy {
+      font-size: 0.8125rem;
+      color: #64748b;
+      text-align: center;
+      margin: 1rem 0 0;
+    }
+
+    /* Payment Modal */
+    .payment-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .payment-modal {
+      background: #fff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .payment-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .payment-modal-header h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .payment-modal-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .payment-modal-close:hover {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .payment-modal-body {
+      padding: 1.5rem;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .payment-method:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .payment-method.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .payment-method input[type="radio"] {
+      display: none;
+    }
+
+    .payment-method-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    .payment-method-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .webpay-icon {
+      background: #003d82;
+      color: #fff;
+    }
+
+    .mp-icon {
+      background: #009ee3;
+      color: #fff;
+    }
+
+    .transfer-icon {
+      background: #059669;
+      color: #fff;
+    }
+
+    .payment-method-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .payment-method-name {
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 0.9375rem;
+    }
+
+    .payment-method-desc {
+      font-size: 0.8125rem;
+      color: #64748b;
+    }
+
+    .payment-total {
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .payment-security {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .payment-security svg {
+      color: #10b981;
+    }
+
+    /* Success Modal */
+    .success-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .success-modal {
+      background: #fff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 400px;
+      padding: 3rem 2rem;
+      text-align: center;
+      animation: slideUp 0.3s ease-out;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .success-icon {
+      margin-bottom: 1.5rem;
+    }
+
+    .success-modal h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 0.75rem;
+    }
+
+    .success-message {
+      color: #334155;
+      font-size: 1rem;
+      margin: 0 0 1rem;
+    }
+
+    .success-details {
+      color: #64748b;
+      font-size: 0.9375rem;
+      margin: 0 0 2rem;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 480px) {
+      .success-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    /* Empty cart redirect handled in JS */
+  </style>
+</Layout>

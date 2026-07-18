@@ -1,0 +1,713 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { supabase } from '@/lib/supabase';
+
+export async function getStaticPaths() {
+  return { fallback: 'blocking' };
+}
+
+const { id } = Astro.params;
+
+const { data: order, error } = await supabase
+  .from('orders')
+  .select('*, order_items(*, products(name, image_url), audio_message:audio_messages(*))')
+  .eq('id', id)
+  .single();
+
+if (error || !order) {
+  return Astro.redirect('/admin');
+}
+
+const audioSignedUrls: Map<string, string> = new Map();
+for (const item of order.order_items || []) {
+  if (item.audio_message?.storage_path) {
+    try {
+      const { data: signedUrl } = await supabase.storage
+        .from('audio_messages')
+        .createSignedUrl(item.audio_message.storage_path, 3600);
+      if (signedUrl) {
+        audioSignedUrls.set(item.audio_message.id, signedUrl.signedUrl);
+      }
+    } catch (err) {
+      console.error('Error generating signed URL:', err);
+    }
+  }
+}
+
+const statusColors: Record<string, string> = {
+  pending: '#f59e0b',
+  payment_pending: '#f97316',
+  audio_pending: '#8b5cf6',
+  audio_uploaded: '#3b82f6',
+  processing: '#2563eb',
+  shipped: '#10b981',
+  delivered: '#059669',
+  cancelled: '#ef4444'
+};
+
+const statusLabels: Record<string, string> = {
+  pending: 'Pendiente',
+  payment_pending: 'Pago Pendiente',
+  audio_pending: 'Audio Pendiente',
+  audio_uploaded: 'Audio Subido',
+  processing: 'En Preparación',
+  shipped: 'Enviado',
+  delivered: 'Entregado',
+  cancelled: 'Cancelado'
+};
+
+const validTransitions: Record<string, string[]> = {
+  pending: ['audio_pending', 'processing', 'cancelled'],
+  payment_pending: ['pending', 'audio_pending', 'processing', 'cancelled'],
+  audio_pending: ['audio_uploaded', 'processing', 'cancelled'],
+  audio_uploaded: ['processing', 'cancelled'],
+  processing: ['shipped', 'cancelled'],
+  shipped: ['delivered', 'cancelled'],
+  delivered: [],
+  cancelled: []
+};
+
+function formatPrice(price: number): string {
+  return '$' + price.toLocaleString('es-CL');
+}
+
+function formatDate(dateStr: string): string {
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('es-CL', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+---
+
+<Layout title={`Pedido ${order.order_number} — Admin`} description="Detalle del pedido">
+  <section class="admin-detail-page">
+    <div class="detail-header">
+      <a href="/admin" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+        Volver a pedidos
+      </a>
+      <div class="detail-header-right">
+        <span class="status-badge" style={`--status-color: ${statusColors[order.status] || '#64748b'}`}>
+          {statusLabels[order.status] || order.status}
+        </span>
+        <span class="order-number">{order.order_number}</span>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3>Información del Cliente</h3>
+        <div class="info-lines">
+          <div class="info-line">
+            <span class="info-label">Nombre</span>
+            <span class="info-value">{order.customer_name}</span>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Email</span>
+            <span class="info-value">{order.customer_email}</span>
+          </div>
+          {order.customer_phone && (
+            <div class="info-line">
+              <span class="info-label">Teléfono</span>
+              <span class="info-value">{order.customer_phone}</span>
+            </div>
+          )}
+          <div class="info-line">
+            <span class="info-label">Método de pago</span>
+            <span class="info-value">{order.payment_method || '—'}</span>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Estado del pago</span>
+            <span class="info-value">
+              <span class={`payment-status payment-${order.payment_status}`}>
+                {order.payment_status === 'paid' ? 'Pagado' : order.payment_status === 'pending' ? 'Pendiente' : order.payment_status === 'failed' ? 'Fallido' : order.payment_status === 'refunded' ? 'Reembolsado' : order.payment_status}
+              </span>
+            </span>
+          </div>
+          {order.payment_id && (
+            <div class="info-line">
+              <span class="info-label">ID de pago</span>
+              <span class="info-value mono">{order.payment_id}</span>
+            </div>
+          )}
+          <div class="info-line">
+            <span class="info-label">Fecha</span>
+            <span class="info-value">{formatDate(order.created_at)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3>Envío</h3>
+        <div class="info-lines">
+          <div class="info-line">
+            <span class="info-label">Dirección</span>
+            <span class="info-value">{order.shipping_address}</span>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Comuna</span>
+            <span class="info-value">{order.shipping_commune || '—'}</span>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Ciudad</span>
+            <span class="info-value">{order.shipping_city}</span>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Región</span>
+            <span class="info-value">{order.shipping_region}</span>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Costo de envío</span>
+            <span class="info-value">{order.shipping_cost === 0 ? 'Gratis' : formatPrice(order.shipping_cost)}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card items-card">
+      <h3>Items del Pedido</h3>
+      <div class="items-table-wrapper">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Precio Unit.</th>
+              <th>Subtotal</th>
+              <th>Audio</th>
+            </tr>
+          </thead>
+          <tbody>
+            {order.order_items?.map((item: any) => {
+              const audioMsg = item.audio_message;
+              const audioUrl = audioMsg ? audioSignedUrls.get(audioMsg.id) : null;
+              return (
+                <tr>
+                  <td class="product-cell">
+                    <span class="product-name">{item.products?.name || 'Producto'}</span>
+                  </td>
+                  <td class="qty-cell">{item.quantity}</td>
+                  <td class="price-cell">{formatPrice(item.unit_price_clp)}</td>
+                  <td class="price-cell">{formatPrice(item.quantity * item.unit_price_clp)}</td>
+                  <td class="audio-cell">
+                    {audioUrl ? (
+                      <audio src={audioUrl} controls class="audio-player" preload="none"></audio>
+                    ) : audioMsg ? (
+                      <span class="audio-error">Error al cargar audio</span>
+                    ) : (
+                      <span class="no-audio">—</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="order-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span>{formatPrice(order.subtotal_clp)}</span>
+        </div>
+        <div class="total-row">
+          <span>Envío</span>
+          <span>{order.shipping_cost === 0 ? 'Gratis' : formatPrice(order.shipping_cost)}</span>
+        </div>
+        <div class="total-row total-final">
+          <span>Total</span>
+          <span>{formatPrice(order.total_clp)}</span>
+        </div>
+      </div>
+    </div>
+
+    {order.notes && (
+      <div class="detail-card">
+        <h3>Notas del Cliente</h3>
+        <p class="customer-notes">{order.notes}</p>
+      </div>
+    )}
+
+    <div class="detail-card">
+      <h3>Actualizar Estado</h3>
+      <form id="status-form" class="status-form" data-order-id={order.id}>
+        <div class="form-row">
+          <select id="status-select" class="status-select">
+            {(validTransitions[order.status] || []).map(s => (
+              <option value={s}>{statusLabels[s] || s}</option>
+            ))}
+          </select>
+          <button type="submit" class="btn btn-primary" id="update-status-btn">
+            Actualizar
+          </button>
+        </div>
+        <p id="update-message" class="update-message" hidden></p>
+      </form>
+
+      <div class="status-history">
+        <h4>Línea de tiempo</h4>
+        <div class="timeline">
+          <div class="timeline-item current">
+            <div class="timeline-dot" style={`background: ${statusColors[order.status] || '#64748b'}`}></div>
+            <div class="timeline-content">
+              <span class="timeline-status">{statusLabels[order.status] || order.status}</span>
+              <span class="timeline-date">{formatDate(order.updated_at)}</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background: #10b981"></div>
+            <div class="timeline-content">
+              <span class="timeline-status">Pedido creado</span>
+              <span class="timeline-date">{formatDate(order.created_at)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('status-form') as HTMLFormElement | null;
+    const statusSelect = document.getElementById('status-select') as HTMLSelectElement | null;
+    const btn = document.getElementById('update-status-btn') as HTMLButtonElement | null;
+    const msg = document.getElementById('update-message') as HTMLElement | null;
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form || !statusSelect || !btn || !msg) return;
+      
+      const orderId = form.dataset.orderId;
+      const status = statusSelect.value;
+
+      if (!status) {
+        msg.textContent = 'Selecciona un estado';
+        msg.hidden = false;
+        msg.className = 'update-message error';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Actualizando...';
+
+      try {
+        const res = await fetch(`/api/admin/orders/${orderId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          msg.textContent = 'Estado actualizado correctamente';
+          msg.className = 'update-message success';
+          msg.hidden = false;
+          setTimeout(() => window.location.reload(), 1000);
+        } else {
+          msg.textContent = data.error || 'Error al actualizar';
+          msg.className = 'update-message error';
+          msg.hidden = false;
+        }
+      } catch {
+        msg.textContent = 'Error de conexión';
+        msg.className = 'update-message error';
+        msg.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Actualizar';
+      }
+    });
+  </script>
+
+  <style>
+    .admin-detail-page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      color: #64748b;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .detail-header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .order-number {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      padding: 0.375rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--status-color) 12%, transparent);
+      color: var(--status-color);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.04);
+    }
+
+    .detail-card h3 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .info-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .info-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .info-label {
+      color: #64748b;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .info-value {
+      color: #1e293b;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .info-value.mono {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+    }
+
+    .payment-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.1875rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .payment-paid { color: #059669; background: #ecfdf5; }
+    .payment-pending { color: #d97706; background: #fffbeb; }
+    .payment-failed { color: #dc2626; background: #fef2f2; }
+    .payment-refunded { color: #7c3aed; background: #f5f3ff; }
+
+    .items-card {
+      padding: 0;
+    }
+
+    .items-card h3 {
+      padding: 1.5rem 1.5rem 0.75rem;
+      margin: 0;
+    }
+
+    .items-table-wrapper {
+      overflow-x: auto;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .items-table th {
+      text-align: left;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .items-table td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+    }
+
+    .items-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .product-name {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .qty-cell {
+      text-align: center;
+      color: #64748b;
+    }
+
+    .price-cell {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    .audio-cell {
+      min-width: 220px;
+    }
+
+    .audio-player {
+      width: 100%;
+      height: 36px;
+      border-radius: 6px;
+    }
+
+    .audio-error {
+      font-size: 0.75rem;
+      color: #ef4444;
+      font-weight: 500;
+    }
+
+    .no-audio {
+      color: #94a3b8;
+      font-size: 0.8125rem;
+    }
+
+    .order-totals {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: #334155;
+    }
+
+    .total-row span:first-child {
+      color: #64748b;
+    }
+
+    .total-final {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: #1e293b;
+      padding-top: 0.75rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 0.25rem;
+    }
+
+    .customer-notes {
+      color: #334155;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0.75rem;
+      background: #f8fafc;
+      border-radius: 8px;
+    }
+
+    .status-form {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .status-select {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      font-family: 'Nunito Sans', sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .status-select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .update-message {
+      margin: 0.75rem 0 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .update-message.success {
+      color: #059669;
+    }
+
+    .update-message.error {
+      color: #dc2626;
+    }
+
+    .status-history h4 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 1rem;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 16px;
+      bottom: 0;
+      width: 2px;
+      background: #e2e8f0;
+    }
+
+    .timeline-item:last-child::before {
+      display: none;
+    }
+
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #e2e8f0;
+    }
+
+    .timeline-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .timeline-status {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #1e293b;
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+</Layout>

@@ -1,0 +1,176 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="Pago exitoso - Teddy Bear Shop" description="Tu pago ha sido confirmado exitosamente">
+  <main class="payment-result success">
+    <div class="result-container">
+      <div class="success-icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <h1>¡Pago confirmado!</h1>
+      <p class="result-message">Tu pago ha sido procesado exitosamente.</p>
+      
+      <div class="order-details">
+        <p>Número de orden: <strong id="order-number">---</strong></p>
+        <p>Código de autorización: <strong id="auth-code">---</strong></p>
+      </div>
+
+      <p class="result-details">
+        Hemos enviado la confirmación a tu email. Tu peluche con mensaje de voz personalizado 
+        será preparado y enviado en 1-2 días hábiles.
+      </p>
+
+      <div class="result-actions">
+        <a href="/" class="btn btn-secondary">Seguir comprando</a>
+        <a href="#" class="btn btn-primary" id="view-order">Ver mi pedido</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderNumber = urlParams.get('order');
+    const token = urlParams.get('token');
+    
+    const orderNumberEl = document.getElementById('order-number');
+    const authCodeEl = document.getElementById('auth-code');
+    const viewOrderEl = document.getElementById('view-order');
+    
+    if (orderNumberEl) orderNumberEl.textContent = orderNumber || '---';
+    if (viewOrderEl) viewOrderEl.setAttribute('href', `/pedido/${orderNumber}`);
+    
+    // Fetch auth code from status API
+    if (token) {
+      fetch(`/api/payments/webpay/status?token=${token}&order=${orderNumber}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.authorizationCode && authCodeEl) {
+            authCodeEl.textContent = data.authorizationCode;
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+
+  <style>
+    .payment-result {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+    
+    .result-container {
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+    
+    .success-icon {
+      margin-bottom: 1.5rem;
+      animation: popIn 0.5s ease-out;
+    }
+    
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .result-container h1 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 0.75rem;
+    }
+    
+    .result-message {
+      color: #10b981;
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin: 0 0 2rem;
+    }
+    
+    .order-details {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    
+    .order-details p {
+      margin: 0.5rem 0;
+      color: #1e293b;
+    }
+    
+    .order-details strong {
+      color: #059669;
+    }
+    
+    .result-details {
+      color: #64748b;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      margin: 0 0 2rem;
+    }
+    
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 480px) {
+      .result-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+    
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+    
+    .btn-secondary {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+  </style>
+</Layout>

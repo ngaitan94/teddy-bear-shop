@@ -19,10 +19,13 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "tailwindcss": "^4.3.3",
+    "transbank-sdk": "^6.1.1",
     "typescript": "^5.9.3",
     "uuid": "^14.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
     "@types/uuid": "^10.0.0"
   }
 }

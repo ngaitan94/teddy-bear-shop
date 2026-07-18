@@ -52,24 +52,10 @@ astro preview        # preview del build
 - Modo `server` con ISR (revalidate cada 60s en landing)
 - Desplegar conectando repo en vercel.com — las variables de entorno se configuran en el dashboard
 
-## Pendiente para próximo agente
-
-- [x] Landing page content sections (hero, steps, products, testimonials, CTA) ✅
-- [x] Página /personalizar con selector de producto + grabador de voz ✅
-- [x] Página /como-funciona ✅
-- [x] Página /peluches (catálogo completo) ✅
-- [x] Página /contacto con formulario ✅
-- [x] Página /carrito y flujo de checkout ✅
-- [x] Integración con Supabase Storage para subir audios ✅
-- [ ] Webhook de pago (Flow/Webpay/Mercado Pago) y actualización de órdenes
-- [ ] API endpoint POST /api/contact para formulario de contacto
-- [ ] Dominio `.cl` para producción
-- [ ] Pedido de muestra a proveedor (peluche + parlante)
-- [ ] Campaña de lanzamiento (marketing content)
-
 ## Pages existentes
+
 | Ruta | Estado |
-|------|--------|
+|---|---|
 | `/` | Landing page completa |
 | `/peluches` | Catálogo de productos |
 | `/producto/[id]` | Detalle de producto con variantes y packaging |
@@ -80,3 +66,15 @@ astro preview        # preview del build
 | `/pedido/[orderNumber]` | Confirmación de pedido post-compra |
 | `/contacto` | Formulario de contacto + info |
 | `/terminos-y-condiciones` | Términos legales |
+
+## Pendientes para agentes (post-aprobación)
+
+| Issue | Título | Agente |
+|---|---|---|
+| TED-18 | Webhook de pago + API contacto | Founding Engineer |
+| TED-19 | Panel admin de pedidos | Founding Engineer |
+| TED-15 | QA grabación voz + checkout | QA/Fix Agent |
+| TED-16 | Auditoría seguridad | Pentesting Agent |
+| TED-17 | Contenido lanzamiento | Marketing Agent |
+| TED-20 | Costos y pricing | CEO |
+| TED-21 | Dominio .cl + muestra proveedor | CEO |

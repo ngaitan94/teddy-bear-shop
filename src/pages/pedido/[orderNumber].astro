@@ -1,0 +1,790 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="Pedido Confirmado — Teddy Bear Shop" description="Tu pedido ha sido confirmado. Revisa los detalles de tu compra.">
+  <section class="order-confirmation-page">
+    <div class="main-wrapper">
+      <div class="confirmation-card">
+        <!-- Success Header -->
+        <div class="confirmation-header">
+          <div class="success-icon-large">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h1>¡Pedido confirmado!</h1>
+          <p class="confirmation-subtitle">Gracias por tu compra. Tu peluche está siendo preparado con cariño.</p>
+        </div>
+
+        <!-- Order Number -->
+        <div class="order-number-card">
+          <span class="order-number-label">Número de pedido</span>
+          <span class="order-number" id="order-number-display">Cargando...</span>
+          <button class="copy-order-btn" id="copy-order-btn" aria-label="Copiar número de pedido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copiar
+          </button>
+        </div>
+
+        <!-- Email Confirmation -->
+        <div class="email-confirmation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/>
+            <path d="M3 7l9 6l9 -6"/>
+          </svg>
+          <div>
+            <p class="email-label">Confirmación enviada a</p>
+            <p class="email-address" id="order-email-display">cargando...</p>
+          </div>
+        </div>
+
+        <!-- Retry Payment Section (for failed/pending payments) -->
+        <div class="retry-payment-section" id="retry-payment-section" hidden>
+          <a href="#" class="btn btn-primary btn-full" id="retry-payment-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6"/>
+              <path d="M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Reintentar pago con Webpay
+          </a>
+          <p class="retry-hint">O paga por transferencia bancaria</p>
+        </div>
+
+        <!-- Order Details -->
+        <div class="order-details" id="order-details">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Shipping Info -->
+        <div class="shipping-info" id="shipping-info">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Audio Messages -->
+        <div class="audio-messages" id="audio-messages" hidden>
+          <h3>Mensajes de voz en este pedido</h3>
+          <div class="audio-list" id="audio-list"></div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+          <h3>¿Qué sigue ahora?</h3>
+          <ol class="steps-list">
+            <li>
+              <span class="step-icon">1</span>
+              <div>
+                <strong>Confirmamos tu pago</strong>
+                <p>Recibirás un email cuando el pago sea aprobado.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-icon">2</span>
+              <div>
+                <strong>Preparamos tu peluche</strong>
+                <p>Grabamos tu mensaje en el parlante y empaquetamos con cuidado.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-icon">3</span>
+              <div>
+                <strong>Envío a todo Chile</strong>
+                <p>Te enviaremos el número de tracking por email y WhatsApp.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-icon">4</span>
+              <div>
+                <strong>¡Llega la sorpresa!</strong>
+                <p>Cuando aprieten la patita, escucharán tu mensaje.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Actions -->
+        <div class="confirmation-actions">
+          <a href="/" class="btn btn-secondary btn-full">Volver a la tienda</a>
+          <a href="/contacto" class="btn btn-primary btn-full">Contactar soporte</a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Pago seguro SSL</span>
+          </div>
+          <div class="trust-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Datos protegidos</span>
+          </div>
+          <div class="trust-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Soporte 7 días</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // @ts-nocheck
+    // Get order number from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderNumber = urlParams.get('order') || urlParams.get('orden') || 'TB-' + Date.now().toString(36).toUpperCase();
+    const orderEmail = urlParams.get('email') || 'tu@email.cl';
+    const status = urlParams.get('status');
+
+    // Display order info
+    document.getElementById('order-number-display').textContent = orderNumber;
+    document.getElementById('order-email-display').textContent = orderEmail;
+
+    // Handle payment status
+    const confirmationHeader = document.querySelector('.confirmation-header');
+    const successIcon = document.querySelector('.success-icon-large');
+    
+    if (status === 'success') {
+      // Keep success state
+    } else if (status === 'failed') {
+      confirmationHeader.innerHTML = `
+        <div class="failure-icon-large">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h1>Pago no completado</h1>
+        <p class="confirmation-subtitle">No pudimos procesar tu pago. Por favor, inténtalo nuevamente.</p>
+      `;
+    } else if (status === 'pending' || status === 'payment_pending') {
+      confirmationHeader.innerHTML = `
+        <div class="pending-icon-large">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h1>Pago pendiente</h1>
+        <p class="confirmation-subtitle">Tu orden está creada. Completa el pago para confirmar tu pedido.</p>
+      `;
+    }
+
+    // Copy order number
+    document.getElementById('copy-order-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(orderNumber);
+        const btn = document.getElementById('copy-order-btn');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Copiado
+        `;
+        btn.style.color = '#10b981';
+        btn.style.borderColor = '#10b981';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2000);
+      } catch (err) {
+        console.error('Error copiando:', err);
+      }
+    });
+
+    // Show retry payment section for failed/pending
+    if (status === 'failed' || status === 'pending' || status === 'payment_pending') {
+      const retrySection = document.getElementById('retry-payment-section');
+      const retryBtn = document.getElementById('retry-payment-btn');
+      if (retrySection) retrySection.hidden = false;
+      if (retryBtn) retryBtn.href = `/checkout?retry=${orderNumber}`;
+    }
+
+    // Try to load order from localStorage (for demo)
+    function loadOrderDetails() {
+      try {
+        const storedOrder = localStorage.getItem('last-order-' + orderNumber);
+        if (storedOrder) {
+          const order = JSON.parse(storedOrder);
+          renderOrderDetails(order);
+          renderShippingInfo(order);
+          renderAudioMessages(order);
+        } else {
+          // Demo data
+          renderDemoOrder();
+        }
+      } catch (err) {
+        renderDemoOrder();
+      }
+    }
+
+    function renderDemoOrder() {
+      const items = [
+        { name: 'Osito Café', variant: 'Mediano (35cm)', packaging: 'Estuche Premium', qty: 1, price: 29980, audio: true, audioDuration: 8 },
+        { name: 'Conejito Blanco', variant: 'Grande (50cm)', packaging: 'Caja Básica', qty: 1, price: 24990, audio: false }
+      ];
+      renderOrderDetails({ items, subtotal: 54970, shipping: 0, total: 54970 });
+      renderShippingInfo({ 
+        name: 'Juan Pérez', 
+        address: 'Av. Providencia 123, Depto 45', 
+        commune: 'Providencia', 
+        region: 'Metropolitana',
+        city: 'Santiago',
+        phone: '+56 9 1234 5678',
+        email: orderEmail
+      });
+      renderAudioMessages({ audioMessages: [
+        { productName: 'Osito Café', duration: 8, url: null }
+      ]});
+    }
+
+    function renderOrderDetails(order) {
+      const container = document.getElementById('order-details');
+      const itemsHtml = order.items.map(item => `
+        <div class="order-item">
+          <div class="order-item-info">
+            <h4>${item.name}</h4>
+            <p>${item.variant} · ${item.packaging} · Cantidad: ${item.qty}</p>
+            ${item.audio ? '<span class="audio-badge">🎤 Mensaje de voz incluido</span>' : ''}
+          </div>
+          <span class="order-item-price">${formatPriceCLP(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <h3>Detalle del pedido</h3>
+        <div class="order-items-list">${itemsHtml}</div>
+        <div class="order-totals">
+          <div class="total-row"><span>Subtotal</span><span>${formatPriceCLP(order.subtotal)}</span></div>
+          <div class="total-row"><span>Envío</span><span>${order.shipping === 0 ? 'Gratis' : formatPriceCLP(order.shipping)}</span></div>
+          <div class="total-row total-final"><span>Total pagado</span><span>${formatPriceCLP(order.total)}</span></div>
+        </div>
+      `;
+    }
+
+    function renderShippingInfo(order) {
+      const container = document.getElementById('shipping-info');
+      container.innerHTML = `
+        <h3>Envío a</h3>
+        <address>
+          <p><strong>${order.name}</strong></p>
+          <p>${order.address}</p>
+          <p>${order.commune}, ${order.region}</p>
+          <p>${order.city}</p>
+          <p>Tel: ${order.phone}</p>
+          <p>Email: ${order.email}</p>
+        </address>
+      `;
+    }
+
+    function renderAudioMessages(order) {
+      const container = document.getElementById('audio-messages');
+      const list = document.getElementById('audio-list');
+      
+      if (order.audioMessages && order.audioMessages.length > 0) {
+        container.hidden = false;
+        list.innerHTML = order.audioMessages.map(msg => `
+          <div class="audio-item">
+            <div class="audio-info">
+              <span class="audio-product">${msg.productName}</span>
+              <span class="audio-duration">${Math.round(msg.duration)}s</span>
+            </div>
+            ${msg.url ? `
+              <audio src="${msg.url}" controls class="audio-player"></audio>
+            ` : `
+              <span class="audio-pending">Audio procesándose...</span>
+            `}
+          </div>
+        `).join('');
+      }
+    }
+
+    function formatPriceCLP(price) {
+      return '$' + price.toLocaleString('es-CL');
+    }
+
+    loadOrderDetails();
+  </script>
+
+  <style>
+    .order-confirmation-page {
+      padding: 3rem 0 6rem;
+      min-height: 60vh;
+    }
+
+    .confirmation-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: 0 4px 24px rgba(30, 41, 59, 0.06);
+    }
+
+    .confirmation-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .success-icon-large {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      background: #ecfdf5;
+      border-radius: 50%;
+      margin-bottom: 1.5rem;
+    }
+
+    .confirmation-header h1 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 0.5rem;
+    }
+
+    .confirmation-subtitle {
+      color: #64748b;
+      font-size: 1.125rem;
+      margin: 0;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .order-number-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .order-number-label {
+      font-size: 0.875rem;
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .order-number {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2563eb;
+      letter-spacing: 0.02em;
+    }
+
+    .copy-order-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-order-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .copy-order-btn:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .email-confirmation {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      color: #1e40af;
+    }
+
+    .email-confirmation svg {
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+
+    .email-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin: 0 0 0.25rem;
+      opacity: 0.8;
+    }
+
+    .email-address {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .order-details,
+    .shipping-info,
+    .audio-messages {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .order-details h3,
+    .shipping-info h3,
+    .audio-messages h3,
+    .next-steps h3 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 1rem;
+    }
+
+    .order-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-item-info h4 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0 0 0.25rem;
+    }
+
+    .order-item-info p {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .audio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: #10b981;
+      font-weight: 500;
+    }
+
+    .order-item-price {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #2563eb;
+      white-space: nowrap;
+    }
+
+    .order-totals {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9375rem;
+      color: #334155;
+    }
+
+    .total-row span:first-child {
+      color: #64748b;
+    }
+
+    .total-final {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #1e293b;
+      padding-top: 0.75rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 0.25rem;
+    }
+
+    .shipping-info address {
+      font-style: normal;
+      line-height: 1.8;
+      color: #334155;
+    }
+
+    .shipping-info address p {
+      margin: 0;
+    }
+
+    .shipping-info address strong {
+      color: #1e293b;
+    }
+
+    .audio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .audio-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .audio-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .audio-product {
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .audio-duration {
+      font-size: 0.8125rem;
+      color: #64748b;
+    }
+
+    .audio-player {
+      width: 200px;
+      max-width: 100%;
+    }
+
+    .audio-pending {
+      font-size: 0.8125rem;
+      color: #f97316;
+      font-weight: 500;
+    }
+
+    .next-steps {
+      margin-bottom: 2rem;
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .steps-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .step-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .steps-list li div strong {
+      display: block;
+      color: #1e293b;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .steps-list li div p {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .confirmation-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 480px) {
+      .confirmation-actions {
+        flex-direction: row;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .trust-badge svg {
+      color: #2563eb;
+    }
+
+    /* Payment Status Icons */
+    .confirmation-header.payment-pending,
+    .confirmation-header.payment-failed {
+      display: none;
+    }
+
+    .confirmation-header.payment-pending.visible,
+    .confirmation-header.payment-failed.visible {
+      display: block;
+    }
+
+    .pending-icon-large,
+    .failed-icon-large {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 1.5rem;
+    }
+
+    .pending-icon-large {
+      background: #fff7ed;
+    }
+
+    .failed-icon-large {
+      background: #fef2f2;
+    }
+
+    .retry-payment-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 16px;
+    }
+
+    .retry-payment-section.visible {
+      display: block;
+    }
+
+    .retry-payment-section .btn {
+      margin-bottom: 0.5rem;
+    }
+
+    .retry-hint {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #ea580c;
+      text-align: center;
+    }
+  </style>
+</Layout>

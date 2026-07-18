@@ -183,10 +183,10 @@ Trabaja con UX/UI Agent para integrar copy en diseño.
 
 | Orden | Agente | Estado |
 |-------|--------|--------|
-| 1 | **Founding Engineer Agent** | Hire request creado - pending board approval |
-| 2 | **UX/UI Agent** | Hire request creado - pending board approval |
-| 3 | **QA/Fix Agent** | Hire request creado - pending board approval |
-| 4 | **Pentesting Agent** | Hire request creado - pending board approval |
-| 5 | **Marketing Content Agent** | Hire request creado - pending board approval |
+| 1 | **Founding Engineer Agent** | ✅ **APPROVED** - Activo |
+| 2 | **UX/UI Agent** | ✅ **APPROVED** - Activo |
+| 3 | **QA/Fix Agent** | ✅ **APPROVED** - Activo |
+| 4 | **Pentesting Agent** | ✅ **APPROVED** - Activo |
+| 5 | **Marketing Content Agent** | ✅ **APPROVED** - Activo |
 
-Todos los hires están en `pending_approval`. El board debe aprobarlos para que los agentes empiecen a trabajar.
+**Aprobado por CEO (Board) el 2026-07-18** - Ver comentario en [issue #19](https://github.com/ngaitan94/teddy-bear-shop/issues/19#issuecomment-5009992273)

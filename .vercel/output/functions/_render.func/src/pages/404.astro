@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/Button.astro";
+---
+
+<Layout title="404 - Página no encontrada">
+    <main class="main-wrapper">
+        <div class="hero-error">
+            <h1>404</h1>
+            <p>Página no encontrada</p>
+
+            <div class="links flex-row gap-large">
+                <Button href="/">Ir al inicio</Button>
+            </div>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .hero-error {
+        background-color: var(--color-background);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 50vh;
+        width: 100%;
+    }
+
+    .hero-error h1 {
+        font-size: 4rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .hero-error p {
+        font-size: 1.5rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+    }
+</style>
